@@ -7,4 +7,5 @@ coverage
 .vscode
 .idea
 worker-configuration.d.ts
-
+test-results
+playwright-report
