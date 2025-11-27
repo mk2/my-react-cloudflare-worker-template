@@ -1,12 +1,13 @@
-export default {
-  fetch(request) {
-    const url = new URL(request.url);
+import { Hono } from 'hono'
+import type { AppEnv } from './types'
+import { routes } from './routes'
 
-    if (url.pathname.startsWith("/api/")) {
-      return Response.json({
-        name: "Cloudflare",
-      });
-    }
-		return new Response(null, { status: 404 });
-  },
-} satisfies ExportedHandler<Env>;
+const app = new Hono<AppEnv>()
+
+app.route('/', routes)
+
+app.all('/api/*', c => {
+	return c.json({ error: 'Not Found' }, 404)
+})
+
+export default app
