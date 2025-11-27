@@ -7,6 +7,8 @@
 		"dev": "vite",
 		"build": "tsc -b && vite build",
 		"lint": "eslint .",
+		"test": "vitest",
+		"test:run": "vitest run",
 		"format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
 		"format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
 		"preview": "npm run build && vite preview",
@@ -21,6 +23,7 @@
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "^1.15.3",
+		"@cloudflare/vitest-pool-workers": "^0.10.11",
 		"@commitlint/cli": "^20.1.0",
 		"@commitlint/config-conventional": "^20.0.0",
 		"@eslint/js": "^9.33.0",
@@ -38,6 +41,7 @@
 		"typescript": "~5.8.3",
 		"typescript-eslint": "^8.39.1",
 		"vite": "^7.1.2",
+		"vitest": "^3.2.0",
 		"wrangler": "^4.51.0"
 	},
 	"lint-staged": {
