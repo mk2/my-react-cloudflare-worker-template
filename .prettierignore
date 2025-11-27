@@ -6,4 +6,5 @@ build
 coverage
 .vscode
 .idea
+worker-configuration.d.ts
 
