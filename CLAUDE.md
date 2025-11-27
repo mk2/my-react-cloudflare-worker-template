@@ -34,3 +34,9 @@ API routes are prefixed with `/api/` and handled by the worker's fetch handler.
 ## Commit rules
 
 - Follow the Conventional Commits
+
+## Docs
+
+### Hono Web Framework
+
+Texts for LLM: https://hono.dev/llms-full.txt
