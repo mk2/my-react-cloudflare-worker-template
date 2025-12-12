@@ -47,34 +47,31 @@ bun add -d @playwright/test
 
 ```json
 {
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "test:app": "vitest -c vitest.config.app.ts",
-    "test:app:run": "vitest run -c vitest.config.app.ts",
-    "test:worker": "vitest -c vitest.config.worker.ts",
-    "test:worker:run": "vitest run -c vitest.config.worker.ts",
-    "test": "vitest -c vitest.config.app.ts",
-    "test:run": "vitest run -c vitest.config.app.ts",
-    "test:all": "bun run test:app:run && bun run test:worker:run",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "test:e2e:headed": "playwright test --headed",
-    "test:e2e:report": "playwright show-report",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "preview": "npm run build && vite preview",
-    "deploy": "npm run build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      "prettier --write",
-      "eslint --fix"
-    ]
-  }
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"lint": "eslint .",
+		"test:app": "vitest -c vitest.config.app.ts",
+		"test:app:run": "vitest run -c vitest.config.app.ts",
+		"test:worker": "vitest -c vitest.config.worker.ts",
+		"test:worker:run": "vitest run -c vitest.config.worker.ts",
+		"test": "vitest -c vitest.config.app.ts",
+		"test:run": "vitest run -c vitest.config.app.ts",
+		"test:all": "bun run test:app:run && bun run test:worker:run",
+		"test:e2e": "playwright test",
+		"test:e2e:ui": "playwright test --ui",
+		"test:e2e:headed": "playwright test --headed",
+		"test:e2e:report": "playwright show-report",
+		"format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+		"format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+		"preview": "npm run build && vite preview",
+		"deploy": "npm run build && wrangler deploy",
+		"cf-typegen": "wrangler types",
+		"prepare": "husky"
+	},
+	"lint-staged": {
+		"*.{ts,tsx,js,jsx}": ["prettier --write", "eslint --fix"]
+	}
 }
 ```
 
@@ -88,13 +85,13 @@ bun add -d @playwright/test
 
 ```json
 {
-  "semi": false,
-  "singleQuote": true,
-  "tabWidth": 2,
-  "useTabs": true,
-  "trailingComma": "es5",
-  "printWidth": 80,
-  "arrowParens": "avoid"
+	"semi": false,
+	"singleQuote": true,
+	"tabWidth": 2,
+	"useTabs": true,
+	"trailingComma": "es5",
+	"printWidth": 80,
+	"arrowParens": "avoid"
 }
 ```
 
@@ -128,21 +125,21 @@ import prettier from 'eslint-config-prettier'
 import { globalIgnores } from 'eslint/config'
 
 export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommended,
-      reactHooks.configs['recommended-latest'],
-      reactRefresh.configs.vite,
-    ],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-    },
-  },
-  prettier,
+	globalIgnores(['dist']),
+	{
+		files: ['**/*.{ts,tsx}'],
+		extends: [
+			js.configs.recommended,
+			tseslint.configs.recommended,
+			reactHooks.configs['recommended-latest'],
+			reactRefresh.configs.vite,
+		],
+		languageOptions: {
+			ecmaVersion: 2020,
+			globals: globals.browser,
+		},
+	},
+	prettier,
 ])
 ```
 
@@ -160,16 +157,16 @@ export default { extends: ['@commitlint/config-conventional'] }
 
 ```json
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" },
-    { "path": "./tsconfig.worker.json" },
-    { "path": "./e2e/tsconfig.json" }
-  ],
-  "compilerOptions": {
-    "types": ["./worker-configuration.d.ts"]
-  }
+	"files": [],
+	"references": [
+		{ "path": "./tsconfig.app.json" },
+		{ "path": "./tsconfig.node.json" },
+		{ "path": "./tsconfig.worker.json" },
+		{ "path": "./e2e/tsconfig.json" }
+	],
+	"compilerOptions": {
+		"types": ["./worker-configuration.d.ts"]
+	}
 }
 ```
 
@@ -177,28 +174,28 @@ export default { extends: ['@commitlint/config-conventional'] }
 
 ```json
 {
-  "compilerOptions": {
-    "types": ["vitest/globals", "@testing-library/jest-dom"],
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-    "target": "ES2022",
-    "useDefineForClassFields": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
-  },
-  "include": ["src"]
+	"compilerOptions": {
+		"types": ["vitest/globals", "@testing-library/jest-dom"],
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+		"target": "ES2022",
+		"useDefineForClassFields": true,
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+		"jsx": "react-jsx",
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"erasableSyntaxOnly": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true
+	},
+	"include": ["src"]
 }
 ```
 
@@ -206,25 +203,25 @@ export default { extends: ['@commitlint/config-conventional'] }
 
 ```json
 {
-  "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "target": "ES2023",
-    "lib": ["ES2023"],
-    "module": "ESNext",
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
-  },
-  "include": ["vite.config.ts"]
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+		"target": "ES2023",
+		"lib": ["ES2023"],
+		"module": "ESNext",
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"erasableSyntaxOnly": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true
+	},
+	"include": ["vite.config.ts"]
 }
 ```
 
@@ -232,12 +229,12 @@ export default { extends: ['@commitlint/config-conventional'] }
 
 ```json
 {
-  "extends": "./tsconfig.node.json",
-  "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo",
-    "types": ["./worker-configuration.d.ts", "vite/client"]
-  },
-  "include": ["./worker-configuration.d.ts", "./worker"]
+	"extends": "./tsconfig.node.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo",
+		"types": ["./worker-configuration.d.ts", "vite/client"]
+	},
+	"include": ["./worker-configuration.d.ts", "./worker"]
 }
 ```
 
@@ -250,13 +247,13 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  plugins: [react()],
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
-    setupFiles: ['./src/test/setup.ts'],
-  },
+	plugins: [react()],
+	test: {
+		globals: true,
+		environment: 'jsdom',
+		include: ['src/**/*.test.{ts,tsx}'],
+		setupFiles: ['./src/test/setup.ts'],
+	},
 })
 ```
 
@@ -266,10 +263,10 @@ export default defineConfig({
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  test: {
-    globals: true,
-    include: ['worker/**/*.test.ts'],
-  },
+	test: {
+		globals: true,
+		include: ['worker/**/*.test.ts'],
+	},
 })
 ```
 
@@ -287,28 +284,28 @@ import '@testing-library/jest-dom/vitest'
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
-  testDir: './e2e',
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  use: {
-    baseURL: 'http://localhost:5173',
-    trace: 'on-first-retry',
-  },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
-  webServer: {
-    command: 'bun run dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+	testDir: './e2e',
+	fullyParallel: true,
+	forbidOnly: !!process.env.CI,
+	retries: process.env.CI ? 2 : 0,
+	workers: process.env.CI ? 1 : undefined,
+	reporter: 'html',
+	use: {
+		baseURL: 'http://localhost:5173',
+		trace: 'on-first-retry',
+	},
+	projects: [
+		{
+			name: 'chromium',
+			use: { ...devices['Desktop Chrome'] },
+		},
+	],
+	webServer: {
+		command: 'bun run dev',
+		url: 'http://localhost:5173',
+		reuseExistingServer: !process.env.CI,
+		timeout: 120000,
+	},
 })
 ```
 
@@ -316,17 +313,17 @@ export default defineConfig({
 
 ```json
 {
-  "compilerOptions": {
-    "target": "ES2023",
-    "lib": ["ES2023", "DOM"],
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "types": ["@playwright/test"]
-  },
-  "include": ["./**/*.ts"]
+	"compilerOptions": {
+		"target": "ES2023",
+		"lib": ["ES2023", "DOM"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"types": ["@playwright/test"]
+	},
+	"include": ["./**/*.ts"]
 }
 ```
 
@@ -413,8 +410,8 @@ worker/
 
 ```typescript
 export type AppEnv = {
-  Bindings: Env
-  Variables: Record<string, unknown>
+	Bindings: Env
+	Variables: Record<string, unknown>
 }
 ```
 
@@ -430,7 +427,7 @@ const app = new Hono<AppEnv>()
 app.route('/', routes)
 
 app.all('/api/*', c => {
-  return c.json({ error: 'Not Found' }, 404)
+	return c.json({ error: 'Not Found' }, 404)
 })
 
 export default app
@@ -458,7 +455,7 @@ import type { AppEnv } from '../types'
 const api = new Hono<AppEnv>()
 
 api.get('/', c => {
-  return c.json({ name: 'Cloudflare' })
+	return c.json({ name: 'Cloudflare' })
 })
 
 export { api }
@@ -473,19 +470,19 @@ import { describe, it, expect } from 'vitest'
 import app from './index'
 
 describe('Worker app', () => {
-  it('GET /api returns name', async () => {
-    const res = await app.request('/api')
-    expect(res.status).toBe(200)
-    const json = await res.json()
-    expect(json).toEqual({ name: 'Cloudflare' })
-  })
+	it('GET /api returns name', async () => {
+		const res = await app.request('/api')
+		expect(res.status).toBe(200)
+		const json = await res.json()
+		expect(json).toEqual({ name: 'Cloudflare' })
+	})
 
-  it('GET /api/unknown returns 404', async () => {
-    const res = await app.request('/api/unknown')
-    expect(res.status).toBe(404)
-    const json = await res.json()
-    expect(json).toEqual({ error: 'Not Found' })
-  })
+	it('GET /api/unknown returns 404', async () => {
+		const res = await app.request('/api/unknown')
+		expect(res.status).toBe(404)
+		const json = await res.json()
+		expect(json).toEqual({ error: 'Not Found' })
+	})
 })
 ```
 
@@ -496,12 +493,12 @@ import { describe, it, expect } from 'vitest'
 import { api } from './api'
 
 describe('API routes', () => {
-  it('GET / returns name', async () => {
-    const res = await api.request('/')
-    expect(res.status).toBe(200)
-    const json = await res.json()
-    expect(json).toEqual({ name: 'Cloudflare' })
-  })
+	it('GET / returns name', async () => {
+		const res = await api.request('/')
+		expect(res.status).toBe(200)
+		const json = await res.json()
+		expect(json).toEqual({ name: 'Cloudflare' })
+	})
 })
 ```
 
@@ -511,16 +508,16 @@ describe('API routes', () => {
 
 ```jsonc
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "my-todo-cloudflare",
-  "main": "worker/index.ts",
-  "compatibility_date": "2025-11-25",
-  "assets": {
-    "not_found_handling": "single-page-application"
-  },
-  "observability": {
-    "enabled": true
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "my-todo-cloudflare",
+	"main": "worker/index.ts",
+	"compatibility_date": "2025-11-25",
+	"assets": {
+		"not_found_handling": "single-page-application",
+	},
+	"observability": {
+		"enabled": true,
+	},
 }
 ```
 
@@ -534,46 +531,46 @@ describe('API routes', () => {
 import { test, expect } from '@playwright/test'
 
 test.describe('App', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/')
-  })
+	test.beforeEach(async ({ page }) => {
+		await page.goto('/')
+	})
 
-  test('should display the main heading', async ({ page }) => {
-    await expect(
-      page.getByRole('heading', { name: /vite \+ react \+ cloudflare/i })
-    ).toBeVisible()
-  })
+	test('should display the main heading', async ({ page }) => {
+		await expect(
+			page.getByRole('heading', { name: /vite \+ react \+ cloudflare/i })
+		).toBeVisible()
+	})
 
-  test('should display all logos', async ({ page }) => {
-    await expect(page.getByAltText('Vite logo')).toBeVisible()
-    await expect(page.getByAltText('React logo')).toBeVisible()
-    await expect(page.getByAltText('Cloudflare logo')).toBeVisible()
-  })
+	test('should display all logos', async ({ page }) => {
+		await expect(page.getByAltText('Vite logo')).toBeVisible()
+		await expect(page.getByAltText('React logo')).toBeVisible()
+		await expect(page.getByAltText('Cloudflare logo')).toBeVisible()
+	})
 
-  test('should increment counter when clicking the count button', async ({
-    page,
-  }) => {
-    const countButton = page.getByRole('button', { name: /increment/i })
+	test('should increment counter when clicking the count button', async ({
+		page,
+	}) => {
+		const countButton = page.getByRole('button', { name: /increment/i })
 
-    await expect(countButton).toContainText('count is 0')
-    await countButton.click()
-    await expect(countButton).toContainText('count is 1')
-    await countButton.click()
-    await expect(countButton).toContainText('count is 2')
-  })
+		await expect(countButton).toContainText('count is 0')
+		await countButton.click()
+		await expect(countButton).toContainText('count is 1')
+		await countButton.click()
+		await expect(countButton).toContainText('count is 2')
+	})
 
-  test('should fetch and display name from API', async ({ page }) => {
-    const apiButton = page.getByRole('button', { name: /get name/i })
+	test('should fetch and display name from API', async ({ page }) => {
+		const apiButton = page.getByRole('button', { name: /get name/i })
 
-    await expect(apiButton).toContainText('Name from API is: unknown')
+		await expect(apiButton).toContainText('Name from API is: unknown')
 
-    await Promise.all([
-      page.waitForResponse(res => res.url().includes('/api')),
-      apiButton.click(),
-    ])
+		await Promise.all([
+			page.waitForResponse(res => res.url().includes('/api')),
+			apiButton.click(),
+		])
 
-    await expect(apiButton).toContainText('Name from API is: Cloudflare')
-  })
+		await expect(apiButton).toContainText('Name from API is: Cloudflare')
+	})
 })
 ```
 
@@ -716,13 +713,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 \`\`\`bash
-bun run dev          # Start development server with HMR
-bun run build        # Type-check and build for production
-bun run lint         # Run ESLint
-bun run format       # Format code with Prettier
+bun run dev # Start development server with HMR
+bun run build # Type-check and build for production
+bun run lint # Run ESLint
+bun run format # Format code with Prettier
 bun run format:check # Check formatting without writing
-bun run deploy       # Build and deploy to Cloudflare Workers
-bun run cf-typegen   # Generate Cloudflare Worker types
+bun run deploy # Build and deploy to Cloudflare Workers
+bun run cf-typegen # Generate Cloudflare Worker types
 \`\`\`
 
 ## Architecture
@@ -759,30 +756,30 @@ Texts for LLM: https://hono.dev/llms-full.txt
 
 ```json
 {
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun run prettier --write \"$file_path\" && bun run eslint --fix \"$file_path\"",
-            "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/run-tests.sh",
-            "timeout": 120
-          }
-        ]
-      }
-    ]
-  }
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write|NotebookEdit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bun run prettier --write \"$file_path\" && bun run eslint --fix \"$file_path\"",
+						"timeout": 30
+					}
+				]
+			},
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/run-tests.sh",
+						"timeout": 120
+					}
+				]
+			}
+		]
+	}
 }
 ```
 
@@ -836,27 +833,27 @@ bun run dev
 
 ## ファイル一覧（作成・変更が必要なもの）
 
-| ファイル | 操作 |
-|---------|------|
-| `.prettierrc.json` | 新規作成 |
-| `.prettierignore` | 新規作成 |
-| `eslint.config.js` | 修正 |
-| `commitlint.config.js` | 新規作成 |
-| `tsconfig.json` | 修正 |
-| `tsconfig.app.json` | 修正 |
-| `tsconfig.node.json` | 修正 |
-| `tsconfig.worker.json` | 新規作成 |
-| `vitest.config.app.ts` | 新規作成 |
-| `vitest.config.worker.ts` | 新規作成 |
-| `playwright.config.ts` | 新規作成 |
-| `package.json` | 修正 |
-| `.gitignore` | 修正 |
-| `.husky/pre-commit` | 新規作成 |
-| `.husky/commit-msg` | 新規作成 |
-| `.github/workflows/ci.yml` | 新規作成 |
-| `worker/` ディレクトリ全体 | 新規作成 |
-| `e2e/` ディレクトリ全体 | 新規作成 |
-| `src/test/setup.ts` | 新規作成 |
-| `src/App.test.tsx` | 新規作成 |
-| `CLAUDE.md` | 新規作成 |
+| ファイル                    | 操作                   |
+| --------------------------- | ---------------------- |
+| `.prettierrc.json`          | 新規作成               |
+| `.prettierignore`           | 新規作成               |
+| `eslint.config.js`          | 修正                   |
+| `commitlint.config.js`      | 新規作成               |
+| `tsconfig.json`             | 修正                   |
+| `tsconfig.app.json`         | 修正                   |
+| `tsconfig.node.json`        | 修正                   |
+| `tsconfig.worker.json`      | 新規作成               |
+| `vitest.config.app.ts`      | 新規作成               |
+| `vitest.config.worker.ts`   | 新規作成               |
+| `playwright.config.ts`      | 新規作成               |
+| `package.json`              | 修正                   |
+| `.gitignore`                | 修正                   |
+| `.husky/pre-commit`         | 新規作成               |
+| `.husky/commit-msg`         | 新規作成               |
+| `.github/workflows/ci.yml`  | 新規作成               |
+| `worker/` ディレクトリ全体  | 新規作成               |
+| `e2e/` ディレクトリ全体     | 新規作成               |
+| `src/test/setup.ts`         | 新規作成               |
+| `src/App.test.tsx`          | 新規作成               |
+| `CLAUDE.md`                 | 新規作成               |
 | `.claude/` ディレクトリ全体 | 新規作成（オプション） |
